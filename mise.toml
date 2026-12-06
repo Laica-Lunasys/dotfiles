@@ -13,7 +13,6 @@
 "~/.tmux.conf" = { source = ".tmux.conf", variants = [{ os = "linux" }, { os = "macos" }] }
 "~/.tmux" = { source = ".tmux", variants = [{ os = "linux" }, { os = "macos" }] }
 "~/.misc" = { source = ".misc", variants = [{ os = "linux" }, { os = "macos" }] }
-"~/.yaourtrc" = { source = ".yaourtrc", variants = [{ os = "linux" }] }
 "~/.config/sheldon" = { source = ".config/sheldon", variants = [{ os = "linux" }, { os = "macos" }] }
 
 [dotfiles.nvim]
