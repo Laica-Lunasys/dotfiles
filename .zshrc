@@ -132,3 +132,6 @@ eval "$(sheldon source)"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh && source ~/.zsh/p10k.zsh
+
+# Load local
+[[ ! -f ~/.zshrc.local.zsh ]] || source ~/.zshrc.local.zsh
