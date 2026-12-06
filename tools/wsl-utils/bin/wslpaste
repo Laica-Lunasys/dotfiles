@@ -1,0 +1,6 @@
+#!/bin/sh
+out=$(
+    xsel --clipboard --output
+    echo x
+) || exit
+printf '%s' "${out%x}" | sed -z 's/\r\n\?/\n/g'
