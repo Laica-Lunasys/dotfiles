@@ -116,14 +116,12 @@ if [ ! -z $WSLENV ]; then
     source $HOME/.zsh/wsl.zsh
 fi
 
-# fzf: Optimize completion
-if [ -d ~/.fzf ]; then
-    export PATH="$PATH:$HOME/.fzf/bin"
-    source <(~/.fzf/bin/fzf --zsh)
-fi
+export PATH="$PATH:$HOME/.local/share/mise/shims:$HOME/.local/bin"
 
-# export PATH="$PATH:$HOME/.starship/bin"
-export PATH="$PATH:$HOME/.local/bin"
+# fzf: Optimize completion
+if (( $+commands[fzf] )); then
+    source <(fzf --zsh)
+fi
 
 # Experimental (do not enable)
 # source $HOME/.zsh/plugins/cmd-hook.zsh

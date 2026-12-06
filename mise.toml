@@ -1,0 +1,61 @@
+[dotfiles]
+"~/.wezterm.lua" = ".wezterm.lua"
+"~/.config/git" = ".config/git"
+"~/.config/starship.toml" = ".config/starship.toml"
+"~/.config/mise/conf.d/dotfiles.toml" = ".config/mise/conf.d/dotfiles.toml"
+"~/.vimrc" = { source = ".vimrc", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.vim" = { source = ".vim", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.zshrc" = { source = ".zshrc", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.zprofile" = { source = ".zprofile", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.zsh" = { source = ".zsh", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.zsh_plugins.txt" = { source = ".zsh_plugins.txt", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.p10k.zsh" = { source = ".p10k.zsh", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.tmux.conf" = { source = ".tmux.conf", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.tmux" = { source = ".tmux", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.misc" = { source = ".misc", variants = [{ os = "linux" }, { os = "macos" }] }
+"~/.yaourtrc" = { source = ".yaourtrc", variants = [{ os = "linux" }] }
+"~/.config/sheldon" = { source = ".config/sheldon", variants = [{ os = "linux" }, { os = "macos" }] }
+
+[dotfiles.nvim]
+source = ".config/nvim"
+variants = [
+  { default = true, target = "~/.config/nvim" },
+  { os = "windows", target = "~/AppData/Local/nvim" },
+]
+
+[dotfiles.lazygit]
+source = ".config/lazygit"
+variants = [
+  { default = true, target = "~/.config/lazygit" },
+  { os = "windows", target = "~/AppData/Local/lazygit" },
+]
+
+# `mise bootstrap` runs this after linking dotfiles and installing tools
+[tasks.bootstrap]
+description = "Install editor and shell plugins"
+run = [
+  "curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim",
+  "vim -c ':PlugInstall' -c ':q' -c ':q'",
+  "nvim --headless '+Lazy! sync' +qa",
+  "zsh --login -c 'source $HOME/.zshrc'",
+]
+run_windows = 'nvim --headless "+Lazy! sync" +qa'
+
+[tasks.wsl-paths]
+description = "Link Windows PATH executables for WSL"
+run = "bash setup/wsl.sh install"
+
+[tasks.clean]
+description = "Remove dotfiles and installed plugins"
+run = [
+  "mise dot unapply --yes",
+  "bash setup/wsl.sh clean",
+  "rm -rf ~/.fzf ~/.local/share/zinit ~/.local/bin/sheldon ~/.starship ~/.antigen ~/.antidote",
+  "rm -rf ~/.vim/bundle ~/.vim/plugged .config/nvim/plugin/packer_compiled.lua",
+  "rm -rf ~/.local/share/nvim/site ~/.local/share/nvim/lazy ~/.local/share/nvim/mason",
+]
+run_windows = [
+  "mise dot unapply --yes",
+  'if exist "%LOCALAPPDATA%\nvim-data\lazy" rmdir /s /q "%LOCALAPPDATA%\nvim-data\lazy"',
+  'if exist "%LOCALAPPDATA%\nvim-data\mason" rmdir /s /q "%LOCALAPPDATA%\nvim-data\mason"',
+]
