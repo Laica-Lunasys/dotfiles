@@ -103,7 +103,10 @@ SAVEHIST=1000000
 #---------------------
 # Import settings
 #---------------------
-OS="$($HOME/.misc/get-osdist.sh | sed -n 1P)"
+case "$OSTYPE" in
+    linux*) OS=linux ;;
+    darwin*) OS=macos ;;
+esac
 PROFILE_DIR="$HOME/.zsh/profile/$OS.zsh"
 if [ -e $PROFILE_DIR ]; then
     source $PROFILE_DIR
