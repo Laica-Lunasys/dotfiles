@@ -27,6 +27,9 @@ dotfiles.root = "{{ config_root }}"
 # terminal
 "~/.wezterm.lua" = {}
 
+# Nushell
+"~/.config/nushell" = { mode = "symlink-each" }
+
 # mise
 "~/.config/mise" = {}
 
