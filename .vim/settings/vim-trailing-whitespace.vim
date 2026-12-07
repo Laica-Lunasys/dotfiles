@@ -1,6 +1,3 @@
-" Remove Whitespace when Save
-autocmd BufWritePre * :FixWhitespace
-
 " Full-width Space (Zenkaku)
 function! ZenkakuSpace()
  highlight ZenkakuSpace cterm=underline ctermfg=lightblue guibg=darkgray

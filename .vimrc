@@ -1,12 +1,10 @@
 source ~/.vim/keymap.vim
-"source ~/.vim/vundle.vim
-source ~/.vim/vimplug.vim
 source ~/.vim/settings.vim
 
 set number
 set mouse=a
 
-set clipboard=unnamedplus,autoselect
+set clipboard=unnamedplus
 
 set tabstop=4
 set autoindent
@@ -38,5 +36,6 @@ augroup END
 set hlsearch
 set incsearch
 
-" Setup Vundle
-filetype plugin indent on    " required
+syntax on
+filetype plugin indent on
+highlight Normal ctermbg=none
