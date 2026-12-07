@@ -5,8 +5,9 @@ dotfiles
 
 ## Setup
 1. `git clone https://github.com/Laica-Lunasys/dotfiles`
-2. `cd dotfiles; bash ./init.sh install`
-> Also, you can use `make install`
+2. `cd dotfiles; mise trust; mise bootstrap`
+
+Remove: `mise run clean`
 
 ## Docker
 ```bash
