@@ -28,7 +28,7 @@ dotfiles.root = "{{ config_root }}"
 "~/.config/wezterm" = {}
 
 # Nushell
-"~/.config/nushell" = { mode = "symlink-each" }
+"~/.config/nushell" = { mode = "symlink" }
 
 # mise
 "~/.config/mise" = {}
