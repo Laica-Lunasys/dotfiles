@@ -9,6 +9,9 @@ local options = {
     japanese_support = true,
 }
 
+-- Disable SSH Agent for 1Password Integrations
+config.mux_enable_ssh_agent = false
+
 local platform = "unknown"
 if string.find(wezterm.target_triple, "windows") then
     platform = "windows"
