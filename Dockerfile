@@ -6,7 +6,7 @@ ENV LANG=C.UTF-8
 
 RUN pacman -Syy && \
     pacman -S --noconfirm --needed \
-    busybox git tmux vim neovim zsh make gcc nano curl wget sudo tzdata
+    busybox git tmux vim neovim zsh mise gcc nano curl wget sudo tzdata
 
 RUN busybox --install && \
     echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
@@ -17,7 +17,7 @@ USER ${USERNAME}
 
 COPY --chown=${USERNAME} . /home/${USERNAME}/dotfiles
 WORKDIR /home/${USERNAME}/dotfiles
-RUN make install
+RUN mise trust && mise bootstrap --yes
 
 WORKDIR /home/${USERNAME}
 CMD ["/bin/zsh"]
