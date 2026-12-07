@@ -1,5 +1,5 @@
 # WSL Support
-if [ ! -z $WSLENV ]; then
+if [ ! -z $WSL_DISTRO_NAME ]; then
     export PATH="$PATH:$HOME/dotfiles/tools/wsl-utils/bin"
 fi
 

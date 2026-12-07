@@ -30,7 +30,7 @@ vim.g.autoformat = false
 vim.opt.clipboard = "unnamedplus"
 
 -- Disabled for WSL2 (wslg)
-if os.getenv("WSLENV") then
+if os.getenv("WSL_DISTRO_NAME") then
 	vim.g.clipboard = {
 		name = 'wsl-clipboard',
 		copy = {

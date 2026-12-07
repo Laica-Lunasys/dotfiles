@@ -115,7 +115,7 @@ source $HOME/.zsh/util.zsh
 source $HOME/.zsh/omz/title.zsh
 source $HOME/.zsh/omz/directory.zsh
 
-if [ ! -z $WSLENV ]; then
+if [ ! -z $WSL_DISTRO_NAME ]; then
     source $HOME/.zsh/wsl.zsh
 fi
 
