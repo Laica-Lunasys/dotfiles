@@ -21,13 +21,7 @@ elseif string.find(wezterm.target_triple, "linux") then
     platform = "linux"
 end
 
-config.default_prog = (function()
-    if platform == "windows" then
-        return { "pwsh.exe" }
-    else
-        return nil
-    end
-end)()
+config.default_prog = { os.getenv("SHELL") }
 
 config.automatically_reload_config = true
 
