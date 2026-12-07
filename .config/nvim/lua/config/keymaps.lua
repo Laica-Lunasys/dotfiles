@@ -1,11 +1,10 @@
--- Neotree
+-- Keymaps are automatically loaded on the VeryLazy event
+-- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+-- Add any additional keymaps here
+-- Explorer
 vim.keymap.set("", "<C-e>", function()
-	require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+  Snacks.explorer({ cwd = vim.uv.cwd() })
 end)
-
--- Tab
--- vim.keymap.set("", "<tab>", ":tabnext<Return>", opts)
--- vim.keymap.set("", "<s-tab>", ":tabprev<Return>", opts)
 
 -- LSP
 vim.keymap.set("", "<C-]>", vim.lsp.buf.code_action, bufopts)
@@ -13,21 +12,9 @@ vim.keymap.set("i", "<C-]>", vim.lsp.buf.code_action, bufopts)
 vim.keymap.set("", "<C-f>", vim.lsp.buf.format, bufopts)
 vim.keymap.set("i", "<C-f>", vim.lsp.buf.format, bufopts)
 
--- Code edit
-local doComment = function()
-	local c = require("mini.comment")
-	local _, from, _ = unpack(vim.fn.getpos('v'))
-	local _, to, _ = unpack(vim.fn.getpos('.'))
-
-	if from > to then
-		local oldfrom = from
-		from = to
-		to = oldfrom
-	end
-
-	-- print(string.format("from : %d / to : %d", from, to))
-
-	return c.toggle_lines(from, to, nil)
+-- Comment toggle
+for _, key in ipairs({ "<C-/>", "<C-_>" }) do
+  vim.keymap.set("n", key, "gcc", { remap = true, desc = "Toggle comment" })
+  vim.keymap.set("x", key, "gc", { remap = true, desc = "Toggle comment" })
+  vim.keymap.set("i", key, "<C-o>gcc", { remap = true, desc = "Toggle comment" })
 end
-vim.keymap.set("", "<C-_>", doComment, { noremap = true, silent = true })
-vim.keymap.set("i", "<C-_>", doComment, { noremap = true, silent = true })

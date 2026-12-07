@@ -1,0 +1,12 @@
+{
+  "languages": {
+    "Lua": {
+      "formatter": {
+        "external": {
+          "command": "stylua",
+          "arguments": ["--search-parent-directories", "--stdin-filepath", "{buffer_path}", "-"]
+        }
+      }
+    }
+  }
+}

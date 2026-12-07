@@ -6,18 +6,9 @@ vim.opt.title = true
 vim.opt.number = true
 vim.opt.mouse = "a"
 
--- indent
-vim.opt.autoindent = true
-vim.opt.smartindent = true
-vim.opt.expandtab = true
-
 -- Enable search highlight
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
-
--- Expand status area
-vim.opt.laststatus = 2
-vim.opt.backspace = { "start", "eol", "indent" }
 
 -- Auto reload
 vim.bo.autoread = true
@@ -31,16 +22,16 @@ vim.opt.clipboard = "unnamedplus"
 
 -- Disabled for WSL2 (wslg)
 if os.getenv("WSL_DISTRO_NAME") then
-	vim.g.clipboard = {
-		name = 'wsl-clipboard',
-		copy = {
-			['+'] = 'wslcopy',
-			['*'] = 'wslcopy',
-		},
-		paste = {
-			['+'] = 'wslpaste',
-			['*'] = 'wslpaste',
-		},
-		cache_enabled = 1,
-	}
+  vim.g.clipboard = {
+    name = "wsl-clipboard",
+    copy = {
+      ["+"] = "wslcopy",
+      ["*"] = "wslcopy",
+    },
+    paste = {
+      ["+"] = "wslpaste",
+      ["*"] = "wslpaste",
+    },
+    cache_enabled = 1,
+  }
 end
