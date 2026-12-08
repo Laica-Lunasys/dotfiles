@@ -21,8 +21,6 @@ elseif string.find(wezterm.target_triple, "linux") then
     platform = "linux"
 end
 
-config.default_prog = { os.getenv("SHELL") }
-
 config.automatically_reload_config = true
 
 --
