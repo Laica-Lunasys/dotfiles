@@ -12,7 +12,7 @@ return {
     opts = {
       dashboard = {
         preset = {
-          header = [[ WELCOME ]],
+          header = string.format("NVIM v%s", vim.version()),
         },
       },
       picker = {
