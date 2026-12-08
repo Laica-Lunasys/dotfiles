@@ -41,10 +41,14 @@ config.window_background_gradient = {
 -- use fancy tab
 config.use_fancy_tab_bar = true
 
+-- NOTE: when config.window_frame.font_size increased,
+-- new tab button will be break tab title...
+config.show_new_tab_button_in_tab_bar = false
+
 if config.use_fancy_tab_bar then
     -- FANCY
     config.window_frame = {
-        -- font_size = 14.0,
+        font_size = 14.0,
 
         active_titlebar_fg = "#ffffff",
         active_titlebar_bg = 'rgba(0% 0% 0% 0%)',
@@ -170,8 +174,6 @@ config.window_padding = {
     bottom = 0
 }
 
-config.prefer_egl = false
-
 -- Fonts
 config.font = wezterm.font_with_fallback({
     { family = "CaskaydiaCove Nerd Font Mono" },
@@ -209,6 +211,12 @@ local keys = {
         action = wezterm.action {
             ActivateTabRelative = 1
         }
+    },
+    -- Ctrl+/ -> 0x1f (macOS drops it when CTRL is forwarded to IME)
+    {
+        key = "/",
+        mods = "CTRL",
+        action = wezterm.action.SendString("\x1f")
     },
 }
 
