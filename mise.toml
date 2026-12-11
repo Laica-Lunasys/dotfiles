@@ -59,3 +59,6 @@ run_windows = [
   'if exist "%LOCALAPPDATA%\nvim-data\lazy" rmdir /s /q "%LOCALAPPDATA%\nvim-data\lazy"',
   'if exist "%LOCALAPPDATA%\nvim-data\mason" rmdir /s /q "%LOCALAPPDATA%\nvim-data\mason"',
 ]
+
+[tools]
+stylua = "latest"
