@@ -25,7 +25,7 @@ dotfiles.root = "{{ config_root }}"
 "~/.config/lazygit" = {}
 
 # terminal
-"~/.config/wezterm" = {}
+"~/.wezterm.lua" = {}
 
 # Nushell
 "~/.config/nushell" = { mode = "symlink" }
