@@ -1,0 +1,6 @@
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+is_human() {
+  [[ -t 0 && -t 1 ]] || return 1
+  [[ -z $CLAUDECODE$CODEX_SANDBOX$GEMINI_CLI$CURSOR_AGENT$HERMES_DESKTOP_TERMINAL$AI_AGENT ]]
+}
