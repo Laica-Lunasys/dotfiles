@@ -4,6 +4,7 @@ dotfiles.root = "{{ config_root }}"
 [dotfiles]
 # zsh
 "~/.zshrc" = {}
+"~/.zshenv" = {}
 "~/.zprofile" = {}
 "~/.zsh" = {}
 "~/.p10k.zsh" = {}
