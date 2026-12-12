@@ -1,0 +1,4 @@
+[tools]
+starship = "latest"
+task = "latest"
+tree-sitter = "latest"
