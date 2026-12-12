@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  install:
+    desc: Install dotfiles
+    silent: true
+    cmds:
+      - |
+        mise install --yes
+        mise bootstrap --yes
+
+  clean:
+    desc: Remove dotfiles
+    silent: true
+    cmds:
+      - |
+        mise clean
