@@ -58,7 +58,7 @@ require("lazy").setup({
     -- { import = "lazyvim.plugins.extras.lang.scala" },
     -- { import = "lazyvim.plugins.extras.lang.solidity" },
     { import = "lazyvim.plugins.extras.lang.sql" },
-    { import = "lazyvim.plugins.extras.lang.svelte" },
+    -- { import = "lazyvim.plugins.extras.lang.svelte" },
     { import = "lazyvim.plugins.extras.lang.tailwind" },
     { import = "lazyvim.plugins.extras.lang.terraform" },
     -- { import = "lazyvim.plugins.extras.lang.tex" },
