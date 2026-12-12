@@ -13,12 +13,14 @@ return {
         local guide = c.fg_idle
         return {
           Normal = { bg = "None" },
-          NormalFloat = { bg = "None" },
+          -- keep NormalFloat filled (Mason etc.); make only the snacks explorer/picker transparent
+          SnacksNormal = { link = "Normal" },
+          SnacksNormalNC = { link = "Normal" },
+          SnacksPicker = { link = "Normal" },
           ColorColumn = { bg = "None" },
           SignColumn = { bg = "None" },
           Folded = { bg = "None" },
           FoldColumn = { bg = "None" },
-          CursorLine = { bg = "None" },
           CursorColumn = { bg = "None" },
           VertSplit = { bg = "None" },
           LineNr = { fg = guide },
@@ -26,6 +28,24 @@ return {
           CursorLineConceal = { fg = guide, bg = "None" }, -- match the transparent CursorLine
           NvimTreeIndentMarker = { fg = guide },
           CursorLineNr = { fg = "#FFFFFF", bold = true },
+          -- ayu's MatchParen has no fg; LazyVim's lualine pretty_path also uses its fg for unsaved files
+          MatchParen = { fg = c.func, bold = true, underline = true },
+          -- syntax colors aligned with the Zed Ayu Dark theme in ayu.json
+          -- (Zed's comment is #abb5be at 55% alpha, which ayu's default comment color already matches)
+          Comment = { italic = false },
+          Delimiter = { fg = "#A6A5A0" },
+          PreProc = { fg = c.fg },
+          ["@punctuation.special"] = { fg = c.constant },
+          ["@string.escape"] = { fg = "#8C8B88" },
+          ["@property"] = { fg = "#5AC1FE" },
+          ["@variable.member"] = { fg = "#5AC1FE" },
+          ["@module"] = { fg = c.fg },
+          ["@tag"] = { fg = "#5AC1FE" },
+          ["@tag.attribute"] = { fg = "#5AC1FE" },
+          -- ["@markup.heading"] = { fg = c.fg, bold = true },
+          Added = { fg = "#AAD84C" },
+          Changed = { fg = "#FEB454" },
+          Removed = { fg = "#EF7177" },
         }
       end,
     },
