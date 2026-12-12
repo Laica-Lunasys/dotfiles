@@ -33,26 +33,26 @@ dotfiles.root = "{{ config_root }}"
 # mise
 "~/.config/mise" = {}
 
-# `mise bootstrap` runs this after linking dotfiles and installing tools
 [tasks.bootstrap]
-description = "Install editor and shell plugins"
+alias = "setup"
+description = "Install dotfiles"
 run = [
-  "nvim --headless '+Lazy! sync' +qa",
+  "nvim --headless '+Lazy! sync' '+lua dofile(vim.fn.stdpath([[config]]) .. [[/bootstrap.lua]])' +qa",
   "zsh --login -c 'source $HOME/.zshrc'",
 ]
 run_windows = [
   'if not defined XDG_CONFIG_HOME setx XDG_CONFIG_HOME "%USERPROFILE%\.config"',
   # setx only affects new processes, so set it for this nvim run too
-  '(if not defined XDG_CONFIG_HOME set "XDG_CONFIG_HOME=%USERPROFILE%\.config") & nvim --headless "+Lazy! sync" +qa',
+  '(if not defined XDG_CONFIG_HOME set "XDG_CONFIG_HOME=%USERPROFILE%\.config") & nvim --headless "+Lazy! sync" "+lua dofile(vim.fn.stdpath([[config]]) .. [[/bootstrap.lua]])" +qa',
 ]
 
 [tasks.clean]
-description = "Remove dotfiles and installed plugins"
+description = "Remove dotfiles"
 run = [
   "mise dot unapply --yes",
   "rm -rf ~/.fzf ~/.local/share/zinit ~/.local/bin/sheldon ~/.starship ~/.antigen ~/.antidote",
   "rm -rf ~/.vim/bundle ~/.vim/plugged .config/nvim/plugin/packer_compiled.lua",
-  "rm -rf ~/.local/share/nvim/site ~/.local/share/nvim/lazy ~/.local/share/nvim/mason",
+  "rm -rf ~/.local/share/nvim/lazy ~/.local/share/nvim/mason ~/.local/share/nvim/site ~/.local/share/nvim/snacks",
 ]
 run_windows = [
   "mise dot unapply --yes",
