@@ -2,21 +2,16 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      inlay_hints = { enabled = false },
       ---@type lspconfig.options
       servers = {
         lua_ls = {
           single_file_support = true,
           settings = {
             Lua = {
-              runtime = {
-                plugin = vim.fn.expand("~/.local/share/luals-addons/fivem/plugin.lua"),
-              },
               workspace = {
-                checkThirdParty = true,
-                library = {
-                  "~/.local/share/luals-addons",
-                  -- vim.fn.expand("~/.local/share/luals-addons/fivem/library"),
-                },
+                checkThirdParty = "ApplyInMemory",
+                userThirdParty = { vim.fn.expand("~/.local/share/luals-addons") },
               },
               completion = {
                 workspaceWord = true,
