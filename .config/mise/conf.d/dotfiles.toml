@@ -1,3 +1,8 @@
 [tools]
 fzf = "latest"
 sheldon = { version = "latest", os = ["linux", "macos"] }
+starship = "latest"
+
+# LazyVim (neovim)
+fd = "latest"
+tree-sitter = "latest"
